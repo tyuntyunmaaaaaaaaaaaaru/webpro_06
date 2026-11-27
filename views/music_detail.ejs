@@ -48,6 +48,18 @@
     }
 }
 
+.light-theme {
+    --main-text: #333;
+    --main-bg: #fff;
+    --link-color: #0000ee;
+}
+
+.dark-theme {
+    --main-text: #ddd;
+    --main-bg: #000;
+    --link-color: #8ab4f8;
+}
+
 body {
     color: var(--main-text);
     background-color: var(--main-bg);
@@ -66,6 +78,8 @@ a {
 </head>
 <body>
   <h2><%= data.name %>の詳細</h2>
+
+  <input id="btn-mode" type="checkbox" /> ダークモード
   
   <form action="/music" class="search-form-6">
       <label>
@@ -85,6 +99,8 @@ a {
 
     <tr><td>発祥時期（年代）</td><td><%= data.year %></td></tr>
   </table>
+  <a href="/music/edit/<%= number %>">編集</a>
+  <a href="/music/delete/<%= number %>">削除</a>
 
   <h3><%= data.name %>のアーティスト</h3>
   <table>
@@ -98,5 +114,25 @@ a {
   </table>
   <a href="/music">ジャンル一覧に戻る</a>
 
+  <script>
+    // チェックボックスの取得
+    const btn = document.querySelector("#btn-mode");
+
+    // 最初は、OSの設定に合わせてチェックを付ける
+    btn.checked = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // チェックした時の挙動
+    btn.addEventListener("change", () => {
+      if (btn.checked == true) {
+        // ダークモード
+        document.body.classList.remove("light-theme");
+        document.body.classList.add("dark-theme");
+      } else {
+        // ライトモード
+        document.body.classList.remove("dark-theme");
+        document.body.classList.add("light-theme");
+      }
+    });
+  </script>
 </body>
 </html>

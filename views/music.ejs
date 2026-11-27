@@ -34,9 +34,6 @@
     outline: none;
 }
 
-
-
-
 :root {
     --main-text: #333;
     --main-bg: #fff;
@@ -49,6 +46,18 @@
         --main-bg: #000;
         --link-color: #8ab4f8;
     }
+}
+
+.light-theme {
+    --main-text: #333;
+    --main-bg: #fff;
+    --link-color: #0000ee;
+}
+
+.dark-theme {
+    --main-text: #ddd;
+    --main-bg: #000;
+    --link-color: #8ab4f8;
 }
 
 body {
@@ -70,6 +79,8 @@ a {
 <body>
   <h2>音楽ジャンルの一覧</h2>
 
+  <input id="btn-mode" type="checkbox" /> ダークモード
+
   <form action="/music" class="search-form-6">
       <label>
           <input type="text" name="q" aria-label="キーワードを入力">
@@ -77,12 +88,36 @@ a {
   </form>
 
   <table>
-    <tr><th>ID</th><th>ジャンル名</th><th>発祥国</th></tr>
+    <tr><th>ID</th><th>ジャンル名</th><th>発祥国</th><th>編集</th><th>削除</th></tr>
     <% for( let row of data ) { %>
       <tr><td><%= row.id %></td>
       <td><a href="/music/<%= row.number %>"><%= row.name %></a></td>
-      <td><%= row.country %></td></tr>
+      <td><%= row.country %></td>
+      <td><a href="/music/edit/<%= row.number %>">編集</a></td>
+      <td><a href="/music/delete/<%= row.number %>">削除</a></td></tr>
     <% } %>
   </table>
+  <a href="/music/create">追加</a>
+  <script>
+
+    // ダークモード用チェックボックスの取得
+    const btn = document.querySelector("#btn-mode");
+
+    // 最初は、OSの設定に合わせてチェックを付ける
+    btn.checked = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // チェックした時の挙動
+    btn.addEventListener("change", () => {
+      if (btn.checked == true) {
+        // ダークモード
+        document.body.classList.remove("light-theme");
+        document.body.classList.add("dark-theme");
+      } else {
+        // ライトモード
+        document.body.classList.remove("dark-theme");
+        document.body.classList.add("light-theme");
+      }
+    });
+  </script>
 </body>
 </html>

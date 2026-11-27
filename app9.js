@@ -4,14 +4,84 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
+//音楽ジャンル一覧
 let genre = [
-  { id:1, name:"hardbass", country:"ロシア", related:"ガバ，ハードスタイル", artists:3, year:2000 },
-  { id:2, name:"Russian Doomer Music", country:"ロシア", related:"ポストパンク，ウェーブ", artists:3, year:2018 },
-  { id:3, name:"Jumpstyle", country:"ベルギー", related:"ハードスタイル，テクノ", artists:3, year:2000 },
-  { id:4, name:"Breakcore", country:"イギリス", related:"ドラムンベース，ガバ", artists:3, year:1990 },
+  { id:1, name:"hardbass", country:"ロシア", related:"ガバ，ハードスタイル", artists:3, year:2000, intro:"1990年代末〜2000年代にロシアのサンクトペテルブルクで発展した高速なハードダンスミュージック" },
+  { id:2, name:"Russian Doomer Music", country:"ロシア", related:"ポストパンク，ウェーブ", artists:3, year:2018 , intro:"ロシア語圏を中心としたポストパンクやシンセウェーブ、ソビエトウェーブなどの音楽群，また正式な名前でなくネットが勝手に読んでいるだけである"},
+  { id:3, name:"Jumpstyle", country:"ベルギー", related:"ハードスタイル，テクノ", artists:3, year:2000 , intro:"トランス、ハードコア・テクノ、ガバ（ガバー）などの要素を取り入れており、近年ではハードスタイルの影響を受けた曲調も見られる"},
+  { id:4, name:"Breakcore", country:"イギリス", related:"ドラムンベース，ガバ", artists:3, year:1990 , intro:"1990年代半ばから後半にかけて登場した電子音楽（エレクトロニック・ダンス・ミュージック）のスタイル"},
 ];
 
+//Read
+app.get("/music", (req, res) => {
+  const q = req.query.q || "";
+  const sort = req.query.sort || "id";
+  let list = genre.map((row, i) => ({number: i, ...row}));
+  if (q !== "") {
+    list = list.filter(row => row.name.includes(q));
+  }
+  if (sort === "year") list.sort((a, b) => a.year - b.year);
+  if (sort === "artists") list.sort((a, b) => b.artists - a.artists);
+  res.render('music', {data: list, q: q, sort: sort});
+});
+
+// Create
+app.get("/music/create", (req, res) => {
+  res.redirect('/public/music_new.html');
+});
+
+// Read
+app.get("/music/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = genre[ number ];
+  let list = artist.map((row, i) => ({number: i, ...row}));
+  list = list.filter(row => row.genreId == detail.id);
+  res.render('music_detail', {number: number, data: detail, artists: list});
+});
+
+// Delete
+app.get("/music/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  genre.splice( req.params.number, 1 );
+  res.redirect('/music' );
+});
+
+// Create
+app.post("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = req.body.id;
+  const name = req.body.name;
+  const country = req.body.country;
+  genre.push( { id: id, name: name, country: country } );
+  console.log( genre );
+  res.render('music', {data: genre} );
+});
+
+// Edit
+app.get("/music/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = genre[ number ];
+  res.render('music_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/music/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  genre[req.params.number].id = req.body.id;
+  genre[req.params.number].name = req.body.name;
+  genre[req.params.number].country = req.body.country;
+  console.log( genre );
+  res.redirect('/music' );
+});
+
+//音楽ジャンル詳細
 let artist = [
   { id:1, genreId:1, name:"XS Project", intro:"2002年に結成された、サンクトペテルブルクのハードバスのプロデューサーユニット。", region:"サンクトペテルブルク（ロシア）", song:"Bochka, Bass, Kolbasyor" },
   { id:2, genreId:1, name:"Hardbass School", intro:"ロシアのハードバスグループ。2010年の「Nash Gimn」でハードバスを広めた。", region:"ロシア", song:"Nash Gimn" },
@@ -27,6 +97,15 @@ let artist = [
   { id:12, genreId:4, name:"Sewerslvt", intro:"オーストラリア出身とされる、ネット発のドラムンベース・ブレイクコアのプロジェクト。", region:"オーストラリア", song:"Cyberia Lyr1" },
 ];
 
+app.get("/artist/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = artist[ number ];
+  const list = song.filter(row => row.artistId == detail.id);
+  res.render('artist_detail', {number: number, data: detail, songs: list});
+});
+
+//アーティスト詳細
 let song = [
   { id:1, artistId:1, title:"Bochka, Bass, Kolbasyor", url:"https://www.youtube.com/results?search_query=XS+Project+Bochka%2C+Bass%2C+Kolbasyor" },
   { id:2, artistId:1, title:"Russian Army", url:"https://www.youtube.com/results?search_query=XS+Project+Russian+Army" },
@@ -54,33 +133,10 @@ let song = [
   { id:24, artistId:12, title:"Newlove", url:"https://www.youtube.com/results?search_query=Sewerslvt+Newlove" },
 ];
 
-app.get("/music", (req, res) => {
-  const q = req.query.q || "";
-  const sort = req.query.sort || "id";
-  let list = genre.map((row, i) => ({number: i, ...row}));
-  if (q !== "") {
-    list = list.filter(row => row.name.includes(q));
-  }
-  if (sort === "year") list.sort((a, b) => a.year - b.year);
-  if (sort === "artists") list.sort((a, b) => b.artists - a.artists);
-  res.render('music', {data: list, q: q, sort: sort});
-});
 
-app.get("/music/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = genre[ number ];
-  let list = artist.map((row, i) => ({number: i, ...row}));
-  list = list.filter(row => row.genreId == detail.id);
-  res.render('music_detail', {number: number, data: detail, artists: list});
-});
 
-app.get("/artist/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = artist[ number ];
-  const list = song.filter(row => row.artistId == detail.id);
-  res.render('artist_detail', {number: number, data: detail, songs: list});
-});
+
+
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

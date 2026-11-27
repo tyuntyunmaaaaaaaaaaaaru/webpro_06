@@ -48,6 +48,18 @@
     }
 }
 
+.light-theme {
+    --main-text: #333;
+    --main-bg: #fff;
+    --link-color: #0000ee;
+}
+
+.dark-theme {
+    --main-text: #ddd;
+    --main-bg: #000;
+    --link-color: #8ab4f8;
+}
+
 body {
     color: var(--main-text);
     background-color: var(--main-bg);
@@ -67,6 +79,8 @@ a {
 <body>
   <h2><%= data.name %>の紹介</h2>
 
+  <input id="btn-mode" type="checkbox" /> ダークモード
+
   <form action="/music" class="search-form-6">
       <label>
           <input type="text" name="q" aria-label="キーワードを入力">
@@ -84,5 +98,25 @@ a {
   </table>
   <a href="/music">ジャンル一覧に戻る</a>
 
+  <script>
+    // チェックボックスの取得
+    const btn = document.querySelector("#btn-mode");
+
+    // 最初は、OSの設定に合わせてチェックを付ける
+    btn.checked = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // チェックした時の挙動
+    btn.addEventListener("change", () => {
+      if (btn.checked == true) {
+        // ダークモード
+        document.body.classList.remove("light-theme");
+        document.body.classList.add("dark-theme");
+      } else {
+        // ライトモード
+        document.body.classList.remove("dark-theme");
+        document.body.classList.add("light-theme");
+      }
+    });
+  </script>
 </body>
 </html>
