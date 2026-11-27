@@ -100,6 +100,8 @@ let artist = [
 
 
 
+
+
 //アーティスト詳細
 let song = [
   { id:1, artistId:1, title:"Bochka, Bass, Kolbasyor", url:"https://www.youtube.com/results?search_query=XS+Project+Bochka%2C+Bass%2C+Kolbasyor" },
