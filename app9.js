@@ -98,13 +98,7 @@ let artist = [
   { id:12, genreId:4, name:"Sewerslvt", intro:"オーストラリア出身とされる、ネット発のドラムンベース・ブレイクコアのプロジェクト。", region:"オーストラリア", song:"Cyberia Lyr1" },
 ];
 
-app.get("/artist/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = artist[ number ];
-  const list = song.filter(row => row.artistId == detail.id);
-  res.render('artist_detail', {number: number, data: detail, songs: list});
-});
+
 
 //アーティスト詳細
 let song = [
