@@ -27,6 +27,7 @@ app.get("/music", (req, res) => {
   res.render('music', {data: list, q: q, sort: sort});
 });
 
+
 // Create
 app.get("/music/create", (req, res) => {
   res.redirect('/public/music_new.html');
