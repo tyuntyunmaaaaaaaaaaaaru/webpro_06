@@ -98,9 +98,61 @@ let artist = [
   { id:12, genreId:4, name:"Sewerslvt", intro:"オーストラリア出身とされる、ネット発のドラムンベース・ブレイクコアのプロジェクト。", region:"オーストラリア", song:"Cyberia Lyr1" },
 ];
 
+// Create
+app.get("/artist/create", (req, res) => {
+  res.redirect('/public/artist_new.html');
+});
 
+// Read
+app.get("/artist/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = artist[ number ];
+  const list = song.filter(row => row.artistId == detail.id);
+  res.render('artist_detail', {number: number, data: detail, songs: list});
+});
 
+// Delete
+app.get("/artist/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  artist.splice( req.params.number, 1 );
+  res.redirect('/music' );
+});
 
+// Create
+app.post("/artist", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = req.body.id;
+  const genreId = req.body.genreId;
+  const name = req.body.name;
+  const region = req.body.region;
+  const song = req.body.song;
+  artist.push( { id: id, genreId: genreId, name: name, region: region, song: song } );
+  console.log( artist );
+  res.redirect('/music' );
+});
+
+// Edit
+app.get("/artist/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = artist[ number ];
+  res.render('music_detail_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/artist/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  artist[req.params.number].id = req.body.id;
+  artist[req.params.number].name = req.body.name;
+  artist[req.params.number].region = req.body.region;
+  artist[req.params.number].song = req.body.song;
+  console.log( artist );
+  res.redirect('/music' );
+});
 
 //アーティスト詳細
 let song = [
