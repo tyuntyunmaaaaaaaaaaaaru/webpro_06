@@ -100,7 +100,7 @@ let artist = [
 
 // Create
 app.get("/artist/create", (req, res) => {
-  res.redirect('/public/artist_new.html');
+  res.redirect('/public/music_detail_new.html');
 });
 
 // Read
