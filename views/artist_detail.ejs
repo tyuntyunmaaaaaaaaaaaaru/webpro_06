@@ -90,12 +90,15 @@ a {
   <p><%= data.intro %></p>
 
   <table>
-    <tr><th>ID</th><th>代表曲</th></tr>
+    <tr><th>ID</th><th>代表曲</th><th>編集</th><th>削除</th></tr>
     <% for( let row of songs ) { %>
       <tr><td><%= row.id %></td>
-      <td><a href="<%= row.url %>"><%= row.title %></a></td></tr>
+      <td><a href="<%= row.url %>"><%= row.title %></a></td>
+      <td><a href="/song/edit/<%= row.number %>">編集</a></td>
+      <td><a href="/song/delete/<%= row.number %>">削除</a></td></tr>
     <% } %>
   </table>
+  <a href="/song/create">追加</a>
   <a href="/music">ジャンル一覧に戻る</a>
 
   <script>

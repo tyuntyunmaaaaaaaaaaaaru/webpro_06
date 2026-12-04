@@ -108,7 +108,8 @@ app.get("/artist/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = artist[ number ];
-  const list = song.filter(row => row.artistId == detail.id);
+  let list = song.map((row, i) => ({number: i, ...row}));
+  list = list.filter(row => row.artistId == detail.id);
   res.render('artist_detail', {number: number, data: detail, songs: list});
 });
 
@@ -182,10 +183,49 @@ let song = [
   { id:24, artistId:12, title:"Newlove", url:"https://www.youtube.com/results?search_query=Sewerslvt+Newlove" },
 ];
 
+// Create
+app.get("/song/create", (req, res) => {
+  res.redirect('/public/artist_detail_new.html');
+});
 
+// Delete
+app.get("/song/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  song.splice( req.params.number, 1 );
+  res.redirect('/music' );
+});
 
+// Create
+app.post("/song", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = req.body.id;
+  const artistId = req.body.artistId;
+  const title = req.body.title;
+  const url = req.body.url;
+  song.push( { id: id, artistId: artistId, title: title, url: url } );
+  console.log( song );
+  res.redirect('/music' );
+});
 
+// Edit
+app.get("/song/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = song[ number ];
+  res.render('artist_detail_edit', {id: number, data: detail} );
+});
 
-
+// Update
+app.post("/song/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  song[req.params.number].id = req.body.id;
+  song[req.params.number].title = req.body.title;
+  song[req.params.number].url = req.body.url;
+  console.log( song );
+  res.redirect('/music' );
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
