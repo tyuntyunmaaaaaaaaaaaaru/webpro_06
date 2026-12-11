@@ -2,15 +2,16 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %></title>
+  <title><%= data.title %></title>
 </head>
 <body>
-  <h2><%= data.name %>の編集</h2>
-  <form action="/artist/update/<%= id %>" method="POST">
+  <h2><%= data.title %>の編集</h2>
+  <form action="/song/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>ID</td><td><input type="text" name="id" value="<%= data.id %>"></td></tr>
-      <tr><td>代表曲</td><td><input type="text" name="id" value="<%= data.id %>"></td></tr>
+      <tr><td>代表曲</td><td><input type="text" name="title" value="<%= data.title %>"></td></tr>
+      <tr><td>URL</td><td><input type="text" name="url" value="<%= data.url %>"></td></tr>
     </table>
     <input type="submit" values="登録">
   </form>

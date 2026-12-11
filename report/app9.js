@@ -6,6 +6,36 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
+//ホーム
+let site = [
+  { id:1, name:"音楽ジャンル", detail:"音楽ジャンルとアーティスト，代表曲を紹介する", url:"/music" },
+];
+
+//Read
+app.get("/", (req, res) => {
+  let list = site.map((row, i) => ({number: i, ...row}));
+  res.render('home', {data: list});
+});
+
+// Edit
+app.get("/site/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = site[ number ];
+  res.render('home_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/site/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  site[req.params.number].id = req.body.id;
+  site[req.params.number].name = req.body.name;
+  site[req.params.number].detail = req.body.detail;
+  console.log( site );
+  res.redirect('/' );
+});
+
 //音楽ジャンル一覧
 let genre = [
   { id:1, name:"hardbass", country:"ロシア", related:"ガバ，ハードスタイル", artists:3, year:2000, intro:"1990年代末〜2000年代にロシアのサンクトペテルブルクで発展した高速なハードダンスミュージック" },
