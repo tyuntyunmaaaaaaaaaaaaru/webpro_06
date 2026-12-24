@@ -391,17 +391,17 @@ let boss = [
   { id:14, gameId:5, name:"獅子猿", region:"落ち谷", song:"巨大な猿．一度倒しても首なしで再び動き出す", url:"https://www.youtube.com/results?search_query=Sekiro+Guardian+Ape" },
   { id:15, gameId:5, name:"剣聖 葦名一心", region:"葦名城", song:"全盛期の姿でよみがえった剣聖．ラスボス", url:"https://www.youtube.com/results?search_query=Sekiro+Isshin+the+Sword+Saint" },
   { id:16, gameId:6, name:"忌み鬼マルギット", region:"リムグレイブ", song:"ストームヴィル城の前に立ちふさがる，最初の大きな壁", url:"https://www.youtube.com/results?search_query=Elden+Ring+Margit" },
-  { id:17, gameId:6, name:"星砕きのラダーン", region:"ケイリッド", song:"星の動きを止めたデミゴッド．祭りの中で戦う", url:"https://www.youtube.com/results?search_query=Elden+Ring+Radahn" },
-  { id:18, gameId:6, name:"ミケラの刃 マレニア", region:"ミケラの聖樹", song:"一度も負けたことがないとされるデミゴッド", url:"https://www.youtube.com/results?search_query=Elden+Ring+Malenia" },
+  { id:17, gameId:6, name:"星砕きのラダーン", region:"ケイリッド", song:"星の動きを止めたデミゴッド．ラダーン祭り開催中，異母兄弟のキチガイ男の娘ミケラのせいで酷い目に合う可哀想なボス", url:"https://www.youtube.com/results?search_query=Elden+Ring+Radahn" },
+  { id:18, gameId:6, name:"ミケラの刃 マレニア", region:"ミケラの聖樹", song:"一度も負けたことがないとされるデミゴッド，ふんどしツボ男（Player）に負ける", url:"https://www.youtube.com/results?search_query=Elden+Ring+Malenia" },
   { id:19, gameId:7, name:"スピリット・オブ・マザーウィル", region:"ミッション「スピリット・オブ・マザーウィル撃破」", song:"6本脚で歩く巨大兵器「アームズフォート」．序盤の大きな見せ場", url:"https://www.youtube.com/results?search_query=Armored+Core+for+Answer+Spirit+of+Motherwill" },
   { id:20, gameId:7, name:"グレートウォール", region:"ミッション「グレートウォール撃破」", song:"列車のように長いアームズフォート．内部に入り込んで破壊する", url:"https://www.youtube.com/results?search_query=Armored+Core+for+Answer+Great+Wall" },
   { id:21, gameId:7, name:"アンサラー", region:"ミッション「アンサラー撃破」", song:"空に浮かぶ巨大なアームズフォート", url:"https://www.youtube.com/results?search_query=Armored+Core+for+Answer+Answerer" },
   { id:22, gameId:8, name:"バルテウス", region:"ミッション「ウォッチポイント襲撃」", song:"チャプター1の最後に戦うボス．ミサイルと火炎放射で攻めてくる", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Balteus" },
   { id:23, gameId:8, name:"シースパイダー", region:"ミッション「海越え」", song:"チャプター2で戦う大型の兵器．足を止めると集中砲火を受ける", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Sea+Spider" },
   { id:24, gameId:8, name:"アイスワーム", region:"ミッション「アイスワーム撃破」", song:"チャプター3で戦う巨大なミミズ型のC兵器", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Ice+Worm" },
-  { id:25, gameId:8, name:"エア", region:"エンディング「レイヴンの火」ルートの最終戦", song:"ずっと主人公を導いてきた声の主．ルビコンを焼くことを選ぶと敵として立ちはだかる", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Ayre+final+boss" },
-  { id:26, gameId:8, name:"ハンドラー・ウォルター", region:"ミッション「ザイレム撃墜」（エンディング「ルビコンの解放者」ルート）", song:"主人公の飼い主．IB-C03: HAL 826に乗って最後の戦いに挑む", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Handler+Walter+HAL+826" },
-  { id:27, gameId:8, name:"オールマインド", region:"ミッション「コーラルリリース」（エンディング「賽は投げられた」ルート）", song:"傭兵支援システムの正体．3周目でしか戦えない最後のボス", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Allmind+final+boss" },
+  { id:25, gameId:8, name:"エア", region:"エンディング「レイヴンの火」ルートの最終戦", song:"ずっと主人公を導いてきた声の主．ルビコンを焼くことを選ぶと敵として立ちはだかる，レイヴン あなたは私が止めます この星を焼かせはしない", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Ayre+final+boss" },
+  { id:26, gameId:8, name:"ハンドラー・ウォルター", region:"ミッション「ザイレム撃墜」（エンディング「ルビコンの解放者」ルート）", song:"主人公の飼い主．IB-C03: HAL 826に乗って最後の戦いに挑む，火を点けろ、燃え残った全てに", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Handler+Walter+HAL+826" },
+  { id:27, gameId:8, name:"オールマインド", region:"ミッション「コーラルリリース」（エンディング「賽は投げられた」ルート）", song:"傭兵支援システムの正体．3周目でしか戦えない最後のボス,オマちゃん!", url:"https://www.youtube.com/results?search_query=Armored+Core+6+Allmind+final+boss" },
 ];
 
 // Create
