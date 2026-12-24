@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <form action="/boss" method="POST">
+        <input type="text" name="id" required>
+        <label for="id">ID:</label><br>
+        <input type="text" name="gameId" required>
+        <label for="gameId">ゲームID:</label><br>
+        <input type="text" name="name" required>
+        <label for="name">ボス名:</label><br>
+        <input type="text" name="region" required>
+        <label for="region">登場エリア:</label><br>
+        <input type="text" name="song" required>
+        <label for="song">特徴:</label><br>
+        <input type="submit" values="登録">
+    </form>
+</body>
+</html>

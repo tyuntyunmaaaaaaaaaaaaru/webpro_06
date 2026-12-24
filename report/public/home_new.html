@@ -5,13 +5,15 @@
     <title>新規登録</title>
 </head>
 <body>
-    <form action="/artist" method="POST">
+    <form action="/site" method="POST">
         <input type="text" name="id" required>
         <label for="id">ID:</label><br>
-        <input type="text" name="genreId" required>
-        <label for="genreId">サイト名:</label><br>
         <input type="text" name="name" required>
-        <label for="name">サイト詳細:</label><br>
+        <label for="name">サイト名:</label><br>
+        <input type="text" name="detail" required>
+        <label for="detail">サイト詳細:</label><br>
+        <input type="text" name="url" required>
+        <label for="url">URL（例：/music）:</label><br>
         <input type="submit" values="登録">
     </form>
 </body>

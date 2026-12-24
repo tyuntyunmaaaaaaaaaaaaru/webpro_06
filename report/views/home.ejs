@@ -82,15 +82,16 @@ a {
   <input id="btn-mode" type="checkbox" /> ダークモード
 
   <table>
-    <tr><th>ID</th><th>サイト名</th><th>サイト詳細</th><th>編集</th></tr>
+    <tr><th>ID</th><th>サイト名</th><th>サイト詳細</th><th>編集</th><th>削除</th></tr>
     <% for( let row of data ) { %>
       <tr><td><%= row.id %></td>
       <td><a href="<%= row.url %>"><%= row.name %></a></td>
       <td><%= row.detail %></td>
-      <td><a href="/site/edit/<%= row.number %>">編集</a></td></tr>
+      <td><a href="/site/edit/<%= row.number %>">編集</a></td>
       <td><a href="/site/delete/<%= row.number %>">削除</a></td></tr>
     <% } %>
   </table>
+  <a href="/site/create">追加</a>
   <script>
 
     // ダークモード用チェックボックスの取得
