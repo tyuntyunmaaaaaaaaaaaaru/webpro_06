@@ -175,11 +175,8 @@ app.get("/artist/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const genreId = artist[ req.params.number ].genreId;
   artist.splice( req.params.number, 1 );
-  // 削除したアーティストのジャンル詳細に戻る
-  const genreNumber = genre.findIndex(row => row.id == genreId);
-  res.redirect( genreNumber >= 0 ? '/music/' + genreNumber : '/music' );
+  res.redirect('/music' );
 });
 
 // Create
@@ -192,9 +189,7 @@ app.post("/artist", (req, res) => {
   const song = req.body.song;
   artist.push( { id: id, genreId: genreId, name: name, region: region, song: song } );
   console.log( artist );
-  // 追加したアーティストのジャンル詳細に戻る
-  const genreNumber = genre.findIndex(row => row.id == genreId);
-  res.redirect( genreNumber >= 0 ? '/music/' + genreNumber : '/music' );
+  res.redirect('/music' );
 });
 
 // Edit
@@ -255,11 +250,8 @@ app.get("/song/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const artistId = song[ req.params.number ].artistId;
   song.splice( req.params.number, 1 );
-  // 削除した曲のアーティスト紹介に戻る
-  const artistNumber = artist.findIndex(row => row.id == artistId);
-  res.redirect( artistNumber >= 0 ? '/artist/' + artistNumber : '/music' );
+  res.redirect('/music' );
 });
 
 // Create
@@ -271,9 +263,7 @@ app.post("/song", (req, res) => {
   const url = req.body.url;
   song.push( { id: id, artistId: artistId, title: title, url: url } );
   console.log( song );
-  // 追加した曲のアーティスト紹介に戻る
-  const artistNumber = artist.findIndex(row => row.id == artistId);
-  res.redirect( artistNumber >= 0 ? '/artist/' + artistNumber : '/music' );
+  res.redirect('/music' );
 });
 
 // Edit
@@ -414,11 +404,8 @@ app.get("/boss/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const gameId = boss[ req.params.number ].gameId;
   boss.splice( req.params.number, 1 );
-  // 削除したボスのゲーム詳細に戻る
-  const gameNumber = game.findIndex(row => row.id == gameId);
-  res.redirect( gameNumber >= 0 ? '/FromSoftware/' + gameNumber : '/FromSoftware' );
+  res.redirect('/FromSoftware' );
 });
 
 // Create
@@ -429,12 +416,10 @@ app.post("/boss", (req, res) => {
   const name = req.body.name;
   const region = req.body.region;
   const song = req.body.song;
-  const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name);
+  const url = req.body.url;
   boss.push( { id: id, gameId: gameId, name: name, region: region, song: song, url: url } );
   console.log( boss );
-  // 追加したボスのゲーム詳細に戻る
-  const gameNumber = game.findIndex(row => row.id == gameId);
-  res.redirect( gameNumber >= 0 ? '/FromSoftware/' + gameNumber : '/FromSoftware' );
+  res.redirect('/FromSoftware' );
 });
 
 // Edit
@@ -453,10 +438,9 @@ app.post("/boss/update/:number", (req, res) => {
   boss[req.params.number].name = req.body.name;
   boss[req.params.number].region = req.body.region;
   boss[req.params.number].song = req.body.song;
+  boss[req.params.number].url = req.body.url;
   console.log( boss );
-  // 更新したボスのゲーム詳細に戻る
-  const gameNumber = game.findIndex(row => row.id == boss[req.params.number].gameId);
-  res.redirect( gameNumber >= 0 ? '/FromSoftware/' + gameNumber : '/FromSoftware' );
+  res.redirect('/FromSoftware' );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
