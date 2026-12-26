@@ -14,8 +14,8 @@ let site = [
 
 //Read
 app.get("/", (req, res) => {
-  let list = site.map((row, i) => ({number: i, ...row}));
-  res.render('home', {data: list});
+  // 本来ならここにDBとのやり取りが入る
+  res.render('home', {data: site} );
 });
 
 // Create
@@ -73,15 +73,10 @@ let genre = [
 
 //Read
 app.get("/music", (req, res) => {
-  const q = req.query.q || "";
-  const sort = req.query.sort || "id";
-  let list = genre.map((row, i) => ({number: i, ...row}));
-  if (q !== "") {
-    list = list.filter(row => row.name.includes(q));
-  }
-  if (sort === "year") list.sort((a, b) => a.year - b.year);
-  if (sort === "artists") list.sort((a, b) => b.artists - a.artists);
-  res.render('music', {data: list, q: q, sort: sort});
+  // 本来ならここにDBとのやり取りが入る
+  let q = '';
+  if( req.query.q ) q = req.query.q;
+  res.render('music', {data: genre, q: q} );
 });
 
 
@@ -95,9 +90,7 @@ app.get("/music/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = genre[ number ];
-  let list = artist.map((row, i) => ({number: i, ...row}));
-  list = list.filter(row => row.genreId == detail.id);
-  res.render('music_detail', {number: number, data: detail, artists: list});
+  res.render('music_detail', {number: number, data: detail, artists: artist});
 });
 
 // Delete
@@ -165,9 +158,7 @@ app.get("/artist/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = artist[ number ];
-  let list = song.map((row, i) => ({number: i, ...row}));
-  list = list.filter(row => row.artistId == detail.id);
-  res.render('artist_detail', {number: number, data: detail, songs: list});
+  res.render('artist_detail', {number: number, data: detail, songs: song});
 });
 
 // Delete
@@ -299,14 +290,10 @@ let game = [
 
 //Read
 app.get("/FromSoftware", (req, res) => {
-  const q = req.query.q || "";
-  const sort = req.query.sort || "id";
-  let list = game.map((row, i) => ({number: i, ...row}));
-  if (q !== "") {
-    list = list.filter(row => row.name.includes(q));
-  }
-  if (sort === "year") list.sort((a, b) => a.year - b.year);
-  res.render('FromSoftware', {data: list, q: q, sort: sort});
+  // 本来ならここにDBとのやり取りが入る
+  let q = '';
+  if( req.query.q ) q = req.query.q;
+  res.render('FromSoftware', {data: game, q: q} );
 });
 
 // Create
@@ -319,9 +306,7 @@ app.get("/FromSoftware/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = game[ number ];
-  let list = boss.map((row, i) => ({number: i, ...row}));
-  list = list.filter(row => row.gameId == detail.id);
-  res.render('FromSoftware_detail', {number: number, data: detail, bosses: list});
+  res.render('FromSoftware_detail', {number: number, data: detail, bosses: boss});
 });
 
 // Delete

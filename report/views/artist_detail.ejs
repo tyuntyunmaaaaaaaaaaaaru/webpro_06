@@ -91,11 +91,15 @@ a {
 
   <table>
     <tr><th>ID</th><th>代表曲</th><th>編集</th><th>削除</th></tr>
+    <% let songNumber = 0 %>
     <% for( let row of songs ) { %>
+      <% if( row.artistId == data.id ) { %>
       <tr><td><%= row.id %></td>
       <td><a href="<%= row.url %>"><%= row.title %></a></td>
-      <td><a href="/song/edit/<%= row.number %>">編集</a></td>
-      <td><a href="/song/delete/<%= row.number %>">削除</a></td></tr>
+      <td><a href="/song/edit/<%= songNumber %>">編集</a></td>
+      <td><a href="/song/delete/<%= songNumber %>">削除</a></td></tr>
+      <% } %>
+      <% songNumber += 1 %>
     <% } %>
   </table>
   <a href="/song/create">追加</a>

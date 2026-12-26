@@ -102,16 +102,20 @@ a {
   <a href="/music/edit/<%= number %>">編集</a>
   <a href="/music/delete/<%= number %>">削除</a>
 
-  <h3><%= data.name %>のアーティスト</h3>
+  <h2><%= data.name %>のアーティスト</h2>
   <table>
     <tr><th>ID</th><th>アーティスト名</th><th>活動地域</th><th>代表曲</th><th>編集</th><th>削除</th></tr>
+    <% let artistNumber = 0 %>
     <% for( let row of artists ) { %>
+      <% if( row.genreId == data.id ) { %>
       <tr><td><%= row.id %></td>
-      <td><a href="/artist/<%= row.number %>"><%= row.name %></a></td>
+      <td><a href="/artist/<%= artistNumber %>"><%= row.name %></a></td>
       <td><%= row.region %></td>
       <td><%= row.song %></td>
-      <td><a href="/artist/edit/<%= row.number %>">編集</a></td>
-      <td><a href="/artist/delete/<%= row.number %>">削除</a></td></tr>
+      <td><a href="/artist/edit/<%= artistNumber %>">編集</a></td>
+      <td><a href="/artist/delete/<%= artistNumber %>">削除</a></td></tr>
+      <% } %>
+      <% artistNumber += 1 %>
     <% } %>
   </table>
   <a href="/artist/create">追加</a>

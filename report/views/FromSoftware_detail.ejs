@@ -102,16 +102,20 @@ a {
   <a href="/FromSoftware/edit/<%= number %>">編集</a>
   <a href="/FromSoftware/delete/<%= number %>">削除</a>
 
-  <h3><%= data.name %>のボス</h3>
+  <h2><%= data.name %>のボス</h2>
   <table>
     <tr><th>ID</th><th>ボス名</th><th>登場エリア</th><th>特徴</th><th>編集</th><th>削除</th></tr>
+    <% let bossNumber = 0 %>
     <% for( let row of bosses ) { %>
+      <% if( row.gameId == data.id ) { %>
       <tr><td><%= row.id %></td>
       <td><a href="<%= row.url %>"><%= row.name %></a></td>
       <td><%= row.region %></td>
       <td><%= row.song %></td>
-      <td><a href="/boss/edit/<%= row.number %>">編集</a></td>
-      <td><a href="/boss/delete/<%= row.number %>">削除</a></td></tr>
+      <td><a href="/boss/edit/<%= bossNumber %>">編集</a></td>
+      <td><a href="/boss/delete/<%= bossNumber %>">削除</a></td></tr>
+      <% } %>
+      <% bossNumber += 1 %>
     <% } %>
   </table>
   <a href="/boss/create">追加</a>
