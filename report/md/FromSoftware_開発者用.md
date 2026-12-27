@@ -88,6 +88,8 @@ stateDiagram-v2
 ボスの更新処理 | POST | `/boss/update/:number` | `/FromSoftware`へ移動
 ボスの削除処理 | GET | `/boss/delete/:number` | `/FromSoftware`へ移動
 
+`:number`はデータのIDではなく，配列の何番目かを表す0から始まる番号である．
+
 ## リソース名ごとの機能の詳細
 
 ### 一覧表示と検索
